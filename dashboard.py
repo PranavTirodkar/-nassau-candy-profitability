@@ -875,7 +875,23 @@ st.markdown(f"""
 @st.cache_data
 def load_data():
     """Load all precomputed metrics."""
-    base_path = Path(__file__).parent
+    # Try multiple possible base paths for different deployment environments
+    possible_paths = [
+        Path(__file__).parent,           # Same directory as script (Streamlit Cloud, local)
+        Path.cwd(),                       # Current working directory (Render, Railway)
+        Path(__file__).parent.parent,     # Parent directory (if script in subfolder)
+    ]
+    
+    base_path = None
+    for path in possible_paths:
+        if (path / "cleaned_data.csv").exists():
+            base_path = path
+            break
+    
+    if base_path is None:
+        # Fallback: try current directory anyway (will show proper error)
+        base_path = Path.cwd()
+    
     df = pd.read_csv(base_path / "cleaned_data.csv")
     df['Order Date'] = pd.to_datetime(df['Order Date'], errors='coerce')
     df['Ship Date'] = pd.to_datetime(df['Ship Date'], errors='coerce')
