@@ -9,6 +9,7 @@ import base64
 from io import BytesIO
 from datetime import datetime, timedelta
 import json
+from pathlib import Path
 warnings.filterwarnings('ignore')
 
 # Try to import PDF libraries
@@ -874,17 +875,18 @@ st.markdown(f"""
 @st.cache_data
 def load_data():
     """Load all precomputed metrics."""
-    df = pd.read_csv(r"D:\uf p1\cleaned_data.csv")
+    base_path = Path(__file__).parent
+    df = pd.read_csv(base_path / "cleaned_data.csv")
     df['Order Date'] = pd.to_datetime(df['Order Date'], errors='coerce')
     df['Ship Date'] = pd.to_datetime(df['Ship Date'], errors='coerce')
-    product_metrics = pd.read_csv(r"D:\uf p1\product_metrics.csv")
-    division_metrics = pd.read_csv(r"D:\uf p1\division_metrics.csv")
-    pareto_metrics = pd.read_csv(r"D:\uf p1\pareto_metrics.csv")
-    cost_diagnostics = pd.read_csv(r"D:\uf p1\cost_diagnostics.csv")
-    region_metrics = pd.read_csv(r"D:\uf p1\region_metrics.csv")
-    state_metrics = pd.read_csv(r"D:\uf p1\state_metrics.csv")
-    monthly = pd.read_csv(r"D:\uf p1\monthly_metrics.csv")
-    quarterly = pd.read_csv(r"D:\uf p1\quarterly_metrics.csv")
+    product_metrics = pd.read_csv(base_path / "product_metrics.csv")
+    division_metrics = pd.read_csv(base_path / "division_metrics.csv")
+    pareto_metrics = pd.read_csv(base_path / "pareto_metrics.csv")
+    cost_diagnostics = pd.read_csv(base_path / "cost_diagnostics.csv")
+    region_metrics = pd.read_csv(base_path / "region_metrics.csv")
+    state_metrics = pd.read_csv(base_path / "state_metrics.csv")
+    monthly = pd.read_csv(base_path / "monthly_metrics.csv")
+    quarterly = pd.read_csv(base_path / "quarterly_metrics.csv")
     return df, product_metrics, division_metrics, pareto_metrics, cost_diagnostics, region_metrics, state_metrics, monthly, quarterly
 
 def get_risk_class(flags):
