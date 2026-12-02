@@ -40,8 +40,20 @@ Thumbs.db
 .streamlit/secrets.toml
 
 # Data files (optional - exclude if large)
-*.csv
-*.parquet
+# *.csv
+# *.parquet
+
+# Keep these specific data files
+!cleaned_data.csv
+!product_metrics.csv
+!division_metrics.csv
+!pareto_metrics.csv
+!cost_diagnostics.csv
+!region_metrics.csv
+!state_metrics.csv
+!monthly_metrics.csv
+!quarterly_metrics.csv
+!Nassau Candy Distributor.csv
 
 # Logs
 *.log
